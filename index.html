@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Profile card component</title>
+
+    <!-- font  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght,YOPQ@100..900,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --blue-600: hsl(185, 75%, 39%);
+        --navy-950: hsl(229, 23%, 23%);
+        --gray-500: hsl(227, 10%, 46%);
+        --gray-500-light:rgba(29, 29, 29, 0.127);
+        --gray-100: hsl(0, 0%, 95%);
+      }
+      body {
+        font-family: "Kumbh Sans", sans-serif;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background-image: url("images/bg-pattern-top.svg"),
+          url("images/bg-pattern-bottom.svg");
+
+        background-repeat: no-repeat, no-repeat;
+
+        background-position: top -60vh left -150vw, bottom -50vh right -150vw;
+        background-color: var(--blue-600);
+      }
+      .card {
+        background-color: var(--gray-100);
+        overflow: hidden;
+        border-radius: 10px;
+        display: grid;
+        grid-template-columns: 1fr;
+        place-items: center;
+        text-align: center;
+        position: relative;
+        box-shadow: 0.5rem 1rem 2rem 1rem var(--gray-500-light);
+      }
+      .card__profile img {
+        border-radius: 50%;
+        border: 0.3rem solid var(--gray-100);
+        position: absolute;
+        transform: translate(-50%, -50%);
+      }
+      .card__profile h3 {
+        margin-top: 5rem;
+      }
+      .card__profile h3 span {
+        font-weight: 400;
+      }
+      .card__profile h3 span,
+      .card__profile p,
+      .card__profile-stats div p {
+        color: var(--gray-500);
+      }
+      .card__profile p {
+        margin: 0.5rem 0 2rem 0;
+      }
+      .card__divider {
+        height: 0.02rem;
+        width: 100%;
+        background-color: var(--gray-500);
+        opacity: 0.5;
+      }
+      .card__profile-stats {
+        display: flex;
+        justify-content: space-between;
+        gap: 3rem;
+        margin: 2rem 0;
+      }
+      .card__profile-stats div p {
+        letter-spacing: 0.05rem;
+        font-size: 0.8rem;
+        margin-top: 0.5rem;
+      }
+      @media (min-width: 1000px) {
+        body {
+          background-position: top -50vh left -20vw, bottom -50vh right -20vw;
+        }
+        .card__divider {
+        height: 0.05rem;
+      }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="card">
+      <div class="card__bg-img">
+        <img src="images/bg-pattern-card.svg" alt="" />
+      </div>
+      <div class="card__profile">
+        <img src="images/image-victor.jpg" alt="Profile image of Victor Crest" />
+        <h3>Victor Crest <span>26</span></h3>
+        <p>London</p>
+      </div>
+      <div class="card__divider"></div>
+      <div class="card__profile-stats">
+        <div class="card__profile-follower">
+          <h3>80K</h3>
+          <p>Followers</p>
+        </div>
+        <div class="card__profile-likes">
+          <h3>803K</h3>
+          <p>Likes</p>
+        </div>
+        <div class="card__profile-photos">
+          <h3>1.4K</h3>
+          <p>Photos</p>
+        </div>
+      </div>
+    </article>
+  </body>
+</html>
